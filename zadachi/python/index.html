@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачи Python для начинающих с решениями: 10 упражнений с ответами</title>
+<meta name="description" content="Задачи Python для начинающих с решениями и разбором: ввод и вывод, условия, циклы, строки, списки и функции. Попробуйте решить сами, затем сверьтесь с ответом. Бесплатный задачник по Python онлайн.">
+<link rel="canonical" href="https://alexsestop123321.github.io/zadachi/python/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="КодСтарт">
+<meta property="og:title" content="Задачи Python для начинающих с решениями: 10 упражнений с ответами">
+<meta property="og:description" content="Задачи Python для начинающих с решениями и разбором: ввод и вывод, условия, циклы, строки, списки и функции. Попробуйте решить сами, затем сверьтесь с ответом. Бесплатный задачник по Python онлайн.">
+<meta property="og:url" content="https://alexsestop123321.github.io/zadachi/python/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://alexsestop123321.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Учебные материалы", "item": "https://alexsestop123321.github.io/uchebnik/"}, {"@type": "ListItem", "position": 3, "name": "Задачи", "item": "https://alexsestop123321.github.io/zadachi/"}, {"@type": "ListItem", "position": 4, "name": "Python", "item": "https://alexsestop123321.github.io/zadachi/python/"}]}</script>
+<script src="/metrika.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="tb-long">Учебный проект студента ТулГУ: школа «КодСтарт» вымышленная, курсы не продаются, цены условные.</span><span class="tb-short">Учебный проект ТулГУ: школа вымышленная</span><span><span class="tb-hours">пн–пт, 10:00–19:00 (МСК) · </span><a href="/kontakty/">Контакты</a></span></div></div>
+<header class="site-header"><div class="wrap head">
+<a class="logo" href="/" aria-label="КодСтарт – на главную">Код<span>Старт</span></a>
+<nav class="menu" aria-label="Главное меню"><a href="/kursy/">Курсы</a><a href="/professii/">Профессии</a><a href="/kursy/besplatnye/">Бесплатно</a><a href="/uchebnik/" aria-current="page">Учебники</a><a href="/ceny/">Цены</a><a href="/o-shkole/">О школе</a></nav>
+<form class="search" action="/poisk/" method="get" role="search"><label class="vh" for="q">Поиск по сайту</label><input id="q" type="search" name="q" placeholder="Поиск по сайту"><button type="submit">Найти</button></form>
+<a class="login" href="/lk/">Войти</a>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <a href="/uchebnik/">Учебные материалы</a> → <a href="/zadachi/">Задачи</a> → <span aria-current="page">Python</span></nav>
+<h1>Задачи Python для начинающих</h1>
+<p class="lead">10 задач по основам Python, расположенных от простых к сложным. Для каждой есть пример входных и выходных данных и решение, которое открывается по нажатию.</p><h2>Условия</h2><p><b>Задача 1. Чётное или нечётное.</b> Дано целое число. Выведите «чётное» или «нечётное». Пример: 7 → нечётное.</p><details><summary>Показать решение</summary><pre><code>n = int(input())
+print(&quot;чётное&quot; if n % 2 == 0 else &quot;нечётное&quot;)</code></pre></details><p><b>Задача 2. Високосный год.</b> Год високосный, если делится на 4, но не на 100, или делится на 400. Пример: 2024 → високосный.</p><details><summary>Показать решение</summary><pre><code>year = int(input())
+leap = year % 4 == 0 and year % 100 != 0 or year % 400 == 0
+print(&quot;високосный&quot; if leap else &quot;обычный&quot;)</code></pre></details><p><b>Задача 3. Максимум из трёх.</b> Даны три числа через пробел. Найдите наибольшее без функции <code>max</code>. Пример: 3 9 4 → 9.</p><details><summary>Показать решение</summary><pre><code>a, b, c = map(int, input().split())
+m = a
+if b &gt; m:
+    m = b
+if c &gt; m:
+    m = c
+print(m)</code></pre></details><h2>Циклы</h2><p><b>Задача 4. Сумма чисел.</b> Найдите сумму всех чисел от 1 до n. Пример: 5 → 15.</p><details><summary>Показать решение</summary><pre><code>n = int(input())
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)</code></pre></details><p><b>Задача 5. Таблица умножения.</b> Выведите таблицу умножения числа n от 1 до 10.</p><details><summary>Показать решение</summary><pre><code>n = int(input())
+for i in range(1, 11):
+    print(f&quot;{n} x {i} = {n * i}&quot;)</code></pre></details><p><b>Задача 6. Количество цифр.</b> Посчитайте, сколько цифр в целом числе. Пример: 2026 → 4.</p><details><summary>Показать решение</summary><pre><code>n = abs(int(input()))
+count = 1
+while n &gt;= 10:
+    n //= 10
+    count += 1
+print(count)</code></pre></details><h2>Строки и списки</h2><p><b>Задача 7. Палиндром.</b> Проверьте, читается ли фраза одинаково слева направо и справа налево (без учёта пробелов). Пример: «А роза упала на лапу Азора» → да.</p><details><summary>Показать решение</summary><pre><code>s = input().lower().replace(&quot; &quot;, &quot;&quot;)
+print(&quot;да&quot; if s == s[::-1] else &quot;нет&quot;)</code></pre></details><p><b>Задача 8. Гласные.</b> Посчитайте количество гласных букв в строке. Пример: «программирование» → 7.</p><details><summary>Показать решение</summary><pre><code>text = input().lower()
+vowels = &quot;аеёиоуыэюяaeiou&quot;
+print(sum(1 for ch in text if ch in vowels))</code></pre></details><p><b>Задача 9. Второй максимум.</b> Дан список чисел. Выведите второе по величине различное число. Пример: 5 1 5 3 → 3.</p><details><summary>Показать решение</summary><pre><code>nums = list(map(int, input().split()))
+unique = sorted(set(nums))
+print(unique[-2] if len(unique) &gt; 1 else &quot;нет второго максимума&quot;)</code></pre></details><h2>Функции</h2><p><b>Задача 10. Простые числа.</b> Напишите функцию <code>is_prime(n)</code> и выведите все простые числа меньше 30.</p><details><summary>Показать решение</summary><pre><code>def is_prime(n):
+    if n &lt; 2:
+        return False
+    i = 2
+    while i * i &lt;= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+print([x for x in range(2, 30) if is_prime(x)])</code></pre></details><p>Решили все задачи? Проверьте себя в <a href="/testy/">тесте по основам Python</a> или переходите к <a href="/kursy/python/">курсу Python</a> с наставником.</p>
+</div></main>
+<footer><div class="wrap"><div class="fcols"><div><p class="fh">Обучение</p><ul><li><a href="/kursy/">Каталог курсов</a></li><li><a href="/professii/">Профессии</a></li><li><a href="/kursy/s-nulya/">Программирование с нуля</a></li><li><a href="/kursy/besplatnye/">Бесплатные курсы</a></li><li><a href="/kursy/dlya-detej/">Для школьников</a></li></ul></div><div><p class="fh">Материалы</p><ul><li><a href="/uchebnik/">Учебники</a></li><li><a href="/zadachi/">Задачи</a></li><li><a href="/testy/">Тесты</a></li><li><a href="/blog/">Блог</a></li><li><a href="/vebinary/">Вебинары</a></li></ul></div><div><p class="fh">Школа</p><ul><li><a href="/o-shkole/">О школе</a></li><li><a href="/o-shkole/prepodavateli/">Преподаватели</a></li><li><a href="/karera/">Карьера</a></li><li><a href="/otzyvy/">Отзывы</a></li><li><a href="/faq/">Частые вопросы</a></li><li><a href="/vakansii/">Вакансии</a></li></ul></div><div><p class="fh">Оплата и документы</p><ul><li><a href="/ceny/">Цены</a></li><li><a href="/ceny/rassrochka/">Рассрочка</a></li><li><a href="/ceny/vozvrat/">Возврат средств</a></li><li><a href="/o-shkole/dokumenty/">Лицензия и документы</a></li><li><a href="/oferta/">Договор-оферта</a></li><li><a href="/privacy/">Политика конфиденциальности</a></li><li><a href="/sitemap/">Карта сайта</a></li></ul></div><div><p class="fh">Контакты</p><ul><li>Тула, онлайн по всей России</li><li>пн–пт, 10:00–19:00 (МСК)</li><li><a href="https://github.com/alexsestop123321/alexsestop123321.github.io/issues" rel="nofollow noopener" target="_blank">Обратная связь на GitHub</a></li><li><a href="/kontakty/">Все контакты</a></li></ul></div></div>
+<div class="fbottom"><p>© 2026 КодСтарт – учебный проект студента ТулГУ (гр. 220631) по дисциплине «Технологии оптимизации и продвижения веб-ресурсов».</p>
+<p>Реквизиты: юридическое лицо не зарегистрировано, образовательная деятельность не ведётся, цены условные.</p></div></div></footer>
+</body>
+</html>

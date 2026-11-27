@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебник JavaScript для начинающих: основы языка с примерами кода</title>
+<meta name="description" content="Учебник JavaScript для начинающих: переменные, функции, массивы, объекты и работа со страницей через DOM с примерами, которые можно запустить прямо в браузере. Бесплатный самоучитель JavaScript.">
+<link rel="canonical" href="https://alexsestop123321.github.io/uchebnik/javascript/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="КодСтарт">
+<meta property="og:title" content="Учебник JavaScript для начинающих: основы языка с примерами кода">
+<meta property="og:description" content="Учебник JavaScript для начинающих: переменные, функции, массивы, объекты и работа со страницей через DOM с примерами, которые можно запустить прямо в браузере. Бесплатный самоучитель JavaScript.">
+<meta property="og:url" content="https://alexsestop123321.github.io/uchebnik/javascript/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://alexsestop123321.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Учебные материалы", "item": "https://alexsestop123321.github.io/uchebnik/"}, {"@type": "ListItem", "position": 3, "name": "Учебник JavaScript", "item": "https://alexsestop123321.github.io/uchebnik/javascript/"}]}</script>
+<script src="/metrika.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="tb-long">Учебный проект студента ТулГУ: школа «КодСтарт» вымышленная, курсы не продаются, цены условные.</span><span class="tb-short">Учебный проект ТулГУ: школа вымышленная</span><span><span class="tb-hours">пн–пт, 10:00–19:00 (МСК) · </span><a href="/kontakty/">Контакты</a></span></div></div>
+<header class="site-header"><div class="wrap head">
+<a class="logo" href="/" aria-label="КодСтарт – на главную">Код<span>Старт</span></a>
+<nav class="menu" aria-label="Главное меню"><a href="/kursy/">Курсы</a><a href="/professii/">Профессии</a><a href="/kursy/besplatnye/">Бесплатно</a><a href="/uchebnik/" aria-current="page">Учебники</a><a href="/ceny/">Цены</a><a href="/o-shkole/">О школе</a></nav>
+<form class="search" action="/poisk/" method="get" role="search"><label class="vh" for="q">Поиск по сайту</label><input id="q" type="search" name="q" placeholder="Поиск по сайту"><button type="submit">Найти</button></form>
+<a class="login" href="/lk/">Войти</a>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <a href="/uchebnik/">Учебные материалы</a> → <span aria-current="page">Учебник JavaScript</span></nav>
+<h1>Учебник JavaScript</h1>
+<p class="lead">JavaScript работает в каждом браузере, поэтому для первых шагов не нужно ничего устанавливать: достаточно открыть консоль разработчика клавишей F12 и ввести код.</p><h2>Как подключить скрипт к странице</h2><p>Код JavaScript хранят в отдельном файле и подключают в конце HTML-страницы:</p><pre><code>&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;</code></pre><p>Для проверки небольших фрагментов удобна вкладка Console в инструментах разработчика.</p><h2>Переменные и типы данных</h2><p>Переменные объявляют словами <code>let</code> (значение можно менять) и <code>const</code> (значение постоянное):</p><pre><code>const name = &quot;Анна&quot;;     // строка
+let age = 20;            // число
+const isStudent = true;  // логическое значение
+console.log(name, age, isStudent);</code></pre><h2>Функции</h2><p>Функцию можно объявить обычным способом или записать короче – стрелочной функцией:</p><pre><code>function greet(name) {
+  return `Привет, ${name}!`;
+}
+const square = (x) =&gt; x * x;
+console.log(greet(&quot;Олег&quot;), square(4)); // Привет, Олег! 16</code></pre><h2>Массивы и объекты</h2><p>Методы массивов <code>filter</code>, <code>map</code> и <code>reduce</code> позволяют обрабатывать данные без явных циклов:</p><pre><code>const courses = [&quot;Python&quot;, &quot;JavaScript&quot;, &quot;SQL&quot;];
+const long = courses.filter((c) =&gt; c.length &gt; 3);
+console.log(long); // [&quot;Python&quot;, &quot;JavaScript&quot;]
+
+const student = { name: &quot;Анна&quot;, course: &quot;JavaScript&quot; };
+console.log(student.course); // JavaScript</code></pre><h2>Работа со страницей: DOM и события</h2><p>Главное, ради чего JavaScript используют в браузере, – реакция на действия пользователя:</p><pre><code>&lt;button id=&quot;btn&quot;&gt;Нажми меня&lt;/button&gt;
+&lt;p id=&quot;out&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+  document.querySelector(&quot;#btn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    document.querySelector(&quot;#out&quot;).textContent = &quot;Кнопка нажата!&quot;;
+  });
+&lt;/script&gt;</code></pre><h2>Что дальше</h2><p>Попробуйте <a href="/zadachi/#js">задачи по JavaScript</a>, а для системного обучения с проектами выберите <a href="/kursy/javascript/">курс JavaScript</a>.</p>
+</div></main>
+<footer><div class="wrap"><div class="fcols"><div><p class="fh">Обучение</p><ul><li><a href="/kursy/">Каталог курсов</a></li><li><a href="/professii/">Профессии</a></li><li><a href="/kursy/s-nulya/">Программирование с нуля</a></li><li><a href="/kursy/besplatnye/">Бесплатные курсы</a></li><li><a href="/kursy/dlya-detej/">Для школьников</a></li></ul></div><div><p class="fh">Материалы</p><ul><li><a href="/uchebnik/">Учебники</a></li><li><a href="/zadachi/">Задачи</a></li><li><a href="/testy/">Тесты</a></li><li><a href="/blog/">Блог</a></li><li><a href="/vebinary/">Вебинары</a></li></ul></div><div><p class="fh">Школа</p><ul><li><a href="/o-shkole/">О школе</a></li><li><a href="/o-shkole/prepodavateli/">Преподаватели</a></li><li><a href="/karera/">Карьера</a></li><li><a href="/otzyvy/">Отзывы</a></li><li><a href="/faq/">Частые вопросы</a></li><li><a href="/vakansii/">Вакансии</a></li></ul></div><div><p class="fh">Оплата и документы</p><ul><li><a href="/ceny/">Цены</a></li><li><a href="/ceny/rassrochka/">Рассрочка</a></li><li><a href="/ceny/vozvrat/">Возврат средств</a></li><li><a href="/o-shkole/dokumenty/">Лицензия и документы</a></li><li><a href="/oferta/">Договор-оферта</a></li><li><a href="/privacy/">Политика конфиденциальности</a></li><li><a href="/sitemap/">Карта сайта</a></li></ul></div><div><p class="fh">Контакты</p><ul><li>Тула, онлайн по всей России</li><li>пн–пт, 10:00–19:00 (МСК)</li><li><a href="https://github.com/alexsestop123321/alexsestop123321.github.io/issues" rel="nofollow noopener" target="_blank">Обратная связь на GitHub</a></li><li><a href="/kontakty/">Все контакты</a></li></ul></div></div>
+<div class="fbottom"><p>© 2026 КодСтарт – учебный проект студента ТулГУ (гр. 220631) по дисциплине «Технологии оптимизации и продвижения веб-ресурсов».</p>
+<p>Реквизиты: юридическое лицо не зарегистрировано, образовательная деятельность не ведётся, цены условные.</p></div></div></footer>
+</body>
+</html>

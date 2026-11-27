@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Самоучитель Python для начинающих: учебник Python онлайн с примерами</title>
+<meta name="description" content="Самоучитель Python с нуля: переменные, условия, циклы, функции, списки и словари с примерами кода и задачами после каждой темы. Бесплатно и без регистрации. Учебник Python для школьников и студентов.">
+<link rel="canonical" href="https://alexsestop123321.github.io/uchebnik/python/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="КодСтарт">
+<meta property="og:title" content="Самоучитель Python для начинающих: учебник Python онлайн с примерами">
+<meta property="og:description" content="Самоучитель Python с нуля: переменные, условия, циклы, функции, списки и словари с примерами кода и задачами после каждой темы. Бесплатно и без регистрации. Учебник Python для школьников и студентов.">
+<meta property="og:url" content="https://alexsestop123321.github.io/uchebnik/python/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://alexsestop123321.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Учебные материалы", "item": "https://alexsestop123321.github.io/uchebnik/"}, {"@type": "ListItem", "position": 3, "name": "Самоучитель Python", "item": "https://alexsestop123321.github.io/uchebnik/python/"}]}</script>
+<script src="/metrika.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="tb-long">Учебный проект студента ТулГУ: школа «КодСтарт» вымышленная, курсы не продаются, цены условные.</span><span class="tb-short">Учебный проект ТулГУ: школа вымышленная</span><span><span class="tb-hours">пн–пт, 10:00–19:00 (МСК) · </span><a href="/kontakty/">Контакты</a></span></div></div>
+<header class="site-header"><div class="wrap head">
+<a class="logo" href="/" aria-label="КодСтарт – на главную">Код<span>Старт</span></a>
+<nav class="menu" aria-label="Главное меню"><a href="/kursy/">Курсы</a><a href="/professii/">Профессии</a><a href="/kursy/besplatnye/">Бесплатно</a><a href="/uchebnik/" aria-current="page">Учебники</a><a href="/ceny/">Цены</a><a href="/o-shkole/">О школе</a></nav>
+<form class="search" action="/poisk/" method="get" role="search"><label class="vh" for="q">Поиск по сайту</label><input id="q" type="search" name="q" placeholder="Поиск по сайту"><button type="submit">Найти</button></form>
+<a class="login" href="/lk/">Войти</a>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <a href="/uchebnik/">Учебные материалы</a> → <span aria-current="page">Самоучитель Python</span></nav>
+<h1>Самоучитель Python</h1>
+<p class="lead">Короткий учебник для тех, кто начинает с нуля: каждая тема – это объяснение в несколько абзацев, пример кода и задача для самостоятельного решения. Примеры можно запускать в любой онлайн-среде или после установки Python на компьютер.</p><h2>Установка и первая программа</h2><p>Скачайте установщик с официального сайта python.org и при установке отметьте пункт «Add Python to PATH». Затем откройте редактор, например IDLE или VS Code, создайте файл <code>hello.py</code> и запустите его:</p><pre><code>print(&quot;Привет, мир!&quot;)</code></pre><p>Функция <code>print</code> выводит на экран всё, что передано ей в скобках. Текст записывается в кавычках.</p><h2>Переменные и типы данных</h2><p>Переменная – это имя, которое ссылается на значение. Тип переменной Python определяет сам по присвоенному значению:</p><pre><code>name = &quot;Анна&quot;       # строка (str)
+age = 20            # целое число (int)
+height = 1.68       # дробное число (float)
+is_student = True   # логическое значение (bool)
+print(name, age, height, is_student)
+print(type(age))    # &lt;class &#x27;int&#x27;&gt;</code></pre><h2>Ввод и вывод данных</h2><p>Функция <code>input</code> всегда возвращает строку, поэтому числа нужно преобразовать с помощью <code>int</code> или <code>float</code>. Для вывода удобно использовать f-строки:</p><pre><code>name = input(&quot;Как вас зовут? &quot;)
+year = int(input(&quot;Год рождения: &quot;))
+print(f&quot;Привет, {name}! В 2026 году вам исполнится {2026 - year}.&quot;)</code></pre><h2>Условия</h2><p>Конструкция <code>if – elif – else</code> выполняет разный код в зависимости от условия. Обратите внимание на отступ в 4 пробела – в Python он обязателен:</p><pre><code>score = int(input(&quot;Баллы: &quot;))
+if score &gt;= 85:
+    print(&quot;Отлично&quot;)
+elif score &gt;= 70:
+    print(&quot;Хорошо&quot;)
+else:
+    print(&quot;Нужно повторить тему&quot;)</code></pre><h2>Циклы for и while</h2><p>Цикл <code>for</code> перебирает элементы последовательности, <code>while</code> повторяет действия, пока условие истинно:</p><pre><code>for i in range(1, 6):
+    print(i, &quot;в квадрате =&quot;, i * i)
+
+n = 10
+while n &gt; 0:
+    n -= 3
+print(n)  # -2</code></pre><h2>Списки и словари</h2><p>Список хранит упорядоченный набор значений, словарь – пары «ключ – значение»:</p><pre><code>langs = [&quot;Python&quot;, &quot;JavaScript&quot;, &quot;SQL&quot;]
+langs.append(&quot;Java&quot;)
+print(len(langs), langs[0])   # 4 Python
+
+duration = {&quot;Python&quot;: 6, &quot;SQL&quot;: 2}
+for course, months in duration.items():
+    print(course, &quot;-&quot;, months, &quot;мес.&quot;)</code></pre><h2>Функции</h2><p>Функция объединяет код, который нужно использовать несколько раз. Значение возвращается оператором <code>return</code>:</p><pre><code>def average(numbers):
+    &quot;&quot;&quot;Возвращает среднее арифметическое списка.&quot;&quot;&quot;
+    return sum(numbers) / len(numbers)
+
+print(average([4, 5, 3, 5]))  # 4.25</code></pre><h2>Что изучать дальше</h2><p>Закрепите темы на практике: решите <a href="/zadachi/python/">задачи Python для начинающих</a> и пройдите <a href="/testy/">тест по основам языка</a>. Если хотите учиться с наставником и проверкой заданий, посмотрите <a href="/kursy/python/">курс Python</a>.</p>
+</div></main>
+<footer><div class="wrap"><div class="fcols"><div><p class="fh">Обучение</p><ul><li><a href="/kursy/">Каталог курсов</a></li><li><a href="/professii/">Профессии</a></li><li><a href="/kursy/s-nulya/">Программирование с нуля</a></li><li><a href="/kursy/besplatnye/">Бесплатные курсы</a></li><li><a href="/kursy/dlya-detej/">Для школьников</a></li></ul></div><div><p class="fh">Материалы</p><ul><li><a href="/uchebnik/">Учебники</a></li><li><a href="/zadachi/">Задачи</a></li><li><a href="/testy/">Тесты</a></li><li><a href="/blog/">Блог</a></li><li><a href="/vebinary/">Вебинары</a></li></ul></div><div><p class="fh">Школа</p><ul><li><a href="/o-shkole/">О школе</a></li><li><a href="/o-shkole/prepodavateli/">Преподаватели</a></li><li><a href="/karera/">Карьера</a></li><li><a href="/otzyvy/">Отзывы</a></li><li><a href="/faq/">Частые вопросы</a></li><li><a href="/vakansii/">Вакансии</a></li></ul></div><div><p class="fh">Оплата и документы</p><ul><li><a href="/ceny/">Цены</a></li><li><a href="/ceny/rassrochka/">Рассрочка</a></li><li><a href="/ceny/vozvrat/">Возврат средств</a></li><li><a href="/o-shkole/dokumenty/">Лицензия и документы</a></li><li><a href="/oferta/">Договор-оферта</a></li><li><a href="/privacy/">Политика конфиденциальности</a></li><li><a href="/sitemap/">Карта сайта</a></li></ul></div><div><p class="fh">Контакты</p><ul><li>Тула, онлайн по всей России</li><li>пн–пт, 10:00–19:00 (МСК)</li><li><a href="https://github.com/alexsestop123321/alexsestop123321.github.io/issues" rel="nofollow noopener" target="_blank">Обратная связь на GitHub</a></li><li><a href="/kontakty/">Все контакты</a></li></ul></div></div>
+<div class="fbottom"><p>© 2026 КодСтарт – учебный проект студента ТулГУ (гр. 220631) по дисциплине «Технологии оптимизации и продвижения веб-ресурсов».</p>
+<p>Реквизиты: юридическое лицо не зарегистрировано, образовательная деятельность не ведётся, цены условные.</p></div></div></footer>
+</body>
+</html>

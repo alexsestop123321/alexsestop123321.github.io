@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебник SQL для начинающих: SELECT, JOIN и GROUP BY с примерами</title>
+<meta name="description" content="Учебник SQL для начинающих: выборка данных SELECT, фильтрация WHERE, сортировка, группировка и соединение таблиц JOIN с примерами на учебной базе данных. Бесплатный самоучитель SQL онлайн.">
+<link rel="canonical" href="https://alexsestop123321.github.io/uchebnik/sql/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="КодСтарт">
+<meta property="og:title" content="Учебник SQL для начинающих: SELECT, JOIN и GROUP BY с примерами">
+<meta property="og:description" content="Учебник SQL для начинающих: выборка данных SELECT, фильтрация WHERE, сортировка, группировка и соединение таблиц JOIN с примерами на учебной базе данных. Бесплатный самоучитель SQL онлайн.">
+<meta property="og:url" content="https://alexsestop123321.github.io/uchebnik/sql/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://alexsestop123321.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Учебные материалы", "item": "https://alexsestop123321.github.io/uchebnik/"}, {"@type": "ListItem", "position": 3, "name": "Учебник SQL", "item": "https://alexsestop123321.github.io/uchebnik/sql/"}]}</script>
+<script src="/metrika.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="tb-long">Учебный проект студента ТулГУ: школа «КодСтарт» вымышленная, курсы не продаются, цены условные.</span><span class="tb-short">Учебный проект ТулГУ: школа вымышленная</span><span><span class="tb-hours">пн–пт, 10:00–19:00 (МСК) · </span><a href="/kontakty/">Контакты</a></span></div></div>
+<header class="site-header"><div class="wrap head">
+<a class="logo" href="/" aria-label="КодСтарт – на главную">Код<span>Старт</span></a>
+<nav class="menu" aria-label="Главное меню"><a href="/kursy/">Курсы</a><a href="/professii/">Профессии</a><a href="/kursy/besplatnye/">Бесплатно</a><a href="/uchebnik/" aria-current="page">Учебники</a><a href="/ceny/">Цены</a><a href="/o-shkole/">О школе</a></nav>
+<form class="search" action="/poisk/" method="get" role="search"><label class="vh" for="q">Поиск по сайту</label><input id="q" type="search" name="q" placeholder="Поиск по сайту"><button type="submit">Найти</button></form>
+<a class="login" href="/lk/">Войти</a>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <a href="/uchebnik/">Учебные материалы</a> → <span aria-current="page">Учебник SQL</span></nav>
+<h1>Учебник SQL</h1>
+<p class="lead">SQL – язык запросов к реляционным базам данных. Все примеры в учебнике выполняются на маленькой учебной базе из двух таблиц, поэтому результат каждого запроса легко проверить вручную.</p><h2>Учебная база данных</h2><p>Таблица <code>students</code> хранит студентов и их баллы:</p><div class="tw"><table><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">city</th><th scope="col">course_id</th><th scope="col">score</th></tr><tr><td>1</td><td>Анна</td><td>Тула</td><td>1</td><td>92</td></tr><tr><td>2</td><td>Борис</td><td>Москва</td><td>2</td><td>78</td></tr><tr><td>3</td><td>Вера</td><td>Тула</td><td>1</td><td>85</td></tr><tr><td>4</td><td>Глеб</td><td>Калуга</td><td>3</td><td>64</td></tr><tr><td>5</td><td>Дина</td><td>Тула</td><td>2</td><td>71</td></tr></table></div><p>Таблица <code>courses</code> – курсы, на которые они записаны:</p><div class="tw"><table><tr><th scope="col">id</th><th scope="col">title</th><th scope="col">months</th></tr><tr><td>1</td><td>Python</td><td>6</td></tr><tr><td>2</td><td>JavaScript</td><td>5</td></tr><tr><td>3</td><td>SQL</td><td>2</td></tr></table></div><h2>Выборка данных: SELECT</h2><p>Оператор <code>SELECT</code> перечисляет нужные столбцы, <code>FROM</code> – таблицу:</p><pre><code>SELECT name, score
+FROM students;</code></pre><h2>Фильтрация: WHERE</h2><p>Условие <code>WHERE</code> оставляет только подходящие строки. Запрос ниже вернёт Анну (92) и Веру (85):</p><pre><code>SELECT name, score
+FROM students
+WHERE city = &#x27;Тула&#x27; AND score &gt;= 80;</code></pre><h2>Сортировка и ограничение: ORDER BY и LIMIT</h2><pre><code>SELECT name, score
+FROM students
+ORDER BY score DESC
+LIMIT 3;</code></pre><p>Результат – три лучших студента: Анна, Вера и Борис.</p><h2>Группировка: GROUP BY</h2><p>Агрегатные функции <code>COUNT</code> и <code>AVG</code> считают итоги по группам строк:</p><pre><code>SELECT city, COUNT(*) AS students, ROUND(AVG(score), 1) AS avg_score
+FROM students
+GROUP BY city
+ORDER BY avg_score DESC;</code></pre><div class="tw"><table><tr><th scope="col">city</th><th scope="col">students</th><th scope="col">avg_score</th></tr><tr><td>Тула</td><td>3</td><td>82.7</td></tr><tr><td>Москва</td><td>1</td><td>78.0</td></tr><tr><td>Калуга</td><td>1</td><td>64.0</td></tr></table></div><h2>Соединение таблиц: JOIN</h2><p><code>JOIN</code> объединяет строки двух таблиц по условию. Так к каждому студенту добавляется название его курса:</p><pre><code>SELECT s.name, c.title, c.months
+FROM students AS s
+JOIN courses AS c ON c.id = s.course_id;</code></pre><h2>Что дальше</h2><p>Потренируйтесь на <a href="/zadachi/#sql">задачах по SQL</a>, а полный разбор с оконными функциями и проектированием баз данных – на <a href="/kursy/sql/">курсе SQL</a>.</p>
+</div></main>
+<footer><div class="wrap"><div class="fcols"><div><p class="fh">Обучение</p><ul><li><a href="/kursy/">Каталог курсов</a></li><li><a href="/professii/">Профессии</a></li><li><a href="/kursy/s-nulya/">Программирование с нуля</a></li><li><a href="/kursy/besplatnye/">Бесплатные курсы</a></li><li><a href="/kursy/dlya-detej/">Для школьников</a></li></ul></div><div><p class="fh">Материалы</p><ul><li><a href="/uchebnik/">Учебники</a></li><li><a href="/zadachi/">Задачи</a></li><li><a href="/testy/">Тесты</a></li><li><a href="/blog/">Блог</a></li><li><a href="/vebinary/">Вебинары</a></li></ul></div><div><p class="fh">Школа</p><ul><li><a href="/o-shkole/">О школе</a></li><li><a href="/o-shkole/prepodavateli/">Преподаватели</a></li><li><a href="/karera/">Карьера</a></li><li><a href="/otzyvy/">Отзывы</a></li><li><a href="/faq/">Частые вопросы</a></li><li><a href="/vakansii/">Вакансии</a></li></ul></div><div><p class="fh">Оплата и документы</p><ul><li><a href="/ceny/">Цены</a></li><li><a href="/ceny/rassrochka/">Рассрочка</a></li><li><a href="/ceny/vozvrat/">Возврат средств</a></li><li><a href="/o-shkole/dokumenty/">Лицензия и документы</a></li><li><a href="/oferta/">Договор-оферта</a></li><li><a href="/privacy/">Политика конфиденциальности</a></li><li><a href="/sitemap/">Карта сайта</a></li></ul></div><div><p class="fh">Контакты</p><ul><li>Тула, онлайн по всей России</li><li>пн–пт, 10:00–19:00 (МСК)</li><li><a href="https://github.com/alexsestop123321/alexsestop123321.github.io/issues" rel="nofollow noopener" target="_blank">Обратная связь на GitHub</a></li><li><a href="/kontakty/">Все контакты</a></li></ul></div></div>
+<div class="fbottom"><p>© 2026 КодСтарт – учебный проект студента ТулГУ (гр. 220631) по дисциплине «Технологии оптимизации и продвижения веб-ресурсов».</p>
+<p>Реквизиты: юридическое лицо не зарегистрировано, образовательная деятельность не ведётся, цены условные.</p></div></div></footer>
+</body>
+</html>
