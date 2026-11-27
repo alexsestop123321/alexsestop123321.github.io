@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /lk/
+Disallow: /poisk/
+Disallow: /*?
+Allow: /
+
+User-agent: Yandex
+Disallow: /lk/
+Disallow: /poisk/
+Disallow: /*?
+Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid
+
+Sitemap: https://alexey123949.github.io/sitemap.xml
