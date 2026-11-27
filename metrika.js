@@ -11,7 +11,7 @@ if (METRIKA_ID) {
   ym(METRIKA_ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
 }
 
-/* Цели учебного проекта. Номер собственного счётчика задаётся выше. */
+/* Цели сайта. Номер собственного счётчика задаётся выше. */
 function kodGoal(name) {
   if (METRIKA_ID && typeof ym === 'function') ym(METRIKA_ID, 'reachGoal', name);
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || new URLSearchParams(location.search).has('goal_debug')) console.info('[КодСтарт goal]', name);
